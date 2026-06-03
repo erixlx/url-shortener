@@ -1,0 +1,221 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f5f5f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #1a1a1a;
+}
+
+/* ── Layout ── */
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wordmark {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #1a1a1a;
+}
+
+.wordmark span {
+  color: #888;
+}
+
+header p {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* ── Form ── */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #e0e0da;
+  border-radius: 10px;
+  padding: 5px 5px 5px 14px;
+  transition: border-color 0.2s;
+}
+
+.input-row:focus-within {
+  border-color: #1a1a1a;
+}
+
+.input-row.has-error {
+  border-color: #e05252;
+}
+
+.input-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  padding: 8px 0;
+}
+
+.input-row input::placeholder {
+  color: #bbb;
+}
+
+.input-row button {
+  padding: 8px 18px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  min-width: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-row button:hover:not(:disabled) {
+  background: #333;
+}
+
+.input-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  font-size: 0.825rem;
+  color: #e05252;
+  padding-left: 2px;
+}
+
+/* ── Dot loader ── */
+.dot-loader {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.dot-loader span {
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.dot-loader span:nth-child(2) { animation-delay: 0.15s; }
+.dot-loader span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounce {
+  from { opacity: 0.3; transform: translateY(2px); }
+  to   { opacity: 1;   transform: translateY(-2px); }
+}
+
+/* ── Result ── */
+.result {
+  background: #fff;
+  border: 1.5px solid #e0e0da;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadein 0.25s ease;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-inner a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.result-inner a:hover {
+  text-decoration: underline;
+}
+
+.result-inner button {
+  padding: 5px 14px;
+  background: transparent;
+  border: 1.5px solid #e0e0da;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.result-inner button:hover {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+.result-inner button.copied {
+  border-color: #2d9e5f;
+  color: #2d9e5f;
+}
+
+.original {
+  font-size: 0.78rem;
+  color: #aaa;
+  word-break: break-all;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .input-row { flex-direction: column; padding: 10px; }
+  .input-row button { width: 100%; padding: 10px; }
+}
